@@ -11,7 +11,7 @@ services:
       # --- Setup Wizard (TCP Only) ---
       - "3000:3000"
       # --- Final Dashboard (TCP Only) ---
-      - "5553:80"
+      - "5553:80"    #port mappings are ignored on host. set port on initial setup
       # --- DNS-over-HTTPS ---
       - "443:443/tcp"
       - "443:443/udp"

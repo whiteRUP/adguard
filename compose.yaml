@@ -18,20 +18,6 @@ services:
       # --- DNS-over-TLS ---
       - "853:853/tcp"
     volumes:
-      - adguard_conf:/opt/adguardhome/conf
-      - adguard_work:/opt/adguardhome/work
+      - /opt/docker/compose/adguard/conf:/opt/adguardhome/conf
+      - /opt/docker/compose/adguard/work:/opt/adguardhome/work
     restart: unless-stopped
-
-volumes:
-  adguard_conf:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: /opt/docker/compose/adguard/conf
-  adguard_work:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: /opt/docker/compose/adguard/work

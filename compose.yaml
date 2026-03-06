@@ -1,0 +1,37 @@
+version: '3.8'
+services:
+  adguardhome:
+    image: adguard/adguardhome:latest
+    container_name: adguardhome
+    network_mode: host
+    ports:
+      # --- DNS Traffic (Mandatory UDP & TCP) ---
+      - "53:53/udp"
+      - "53:53/tcp"
+      # --- Setup Wizard (TCP Only) ---
+      - "3000:3000"
+      # --- Final Dashboard (TCP Only) ---
+      - "5553:80"
+      # --- DNS-over-HTTPS ---
+      - "443:443/tcp"
+      - "443:443/udp"
+      # --- DNS-over-TLS ---
+      - "853:853/tcp"
+    volumes:
+      - adguard_conf:/opt/adguardhome/conf
+      - adguard_work:/opt/adguardhome/work
+    restart: unless-stopped
+
+volumes:
+  adguard_conf:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /opt/docker/compose/adguard/conf
+  adguard_work:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /opt/docker/compose/adguard/work
